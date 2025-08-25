@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DocTranslate</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+</head>
+<body>
+  <main class="container">
+    <h1>Translate Korean documents to English</h1>
+    <p>Upload a plain text (.txt) or Markdown (.md) file. Choose output format.</p>
+
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <ul>
+          {% for message in messages %}
+            <li>{{ message }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    {% endwith %}
+
+    <form action="{{ url_for('translate') }}" method="post" enctype="multipart/form-data">
+      <label for="file">File</label>
+      <input type="file" id="file" name="file" accept=.txt,.md required />
+
+      <fieldset>
+        <legend>Output format</legend>
+        <label>
+          <input type="radio" name="format" value="docx" checked> DOCX
+        </label>
+        <label>
+          <input type="radio" name="format" value="pdf"> PDF
+        </label>
+      </fieldset>
+
+      <button type="submit">Translate & Download</button>
+    </form>
+
+    <details>
+      <summary>Notes</summary>
+      <ul>
+        <li>Offline translation uses Argos Translate (ko → en). It may need a language pack installed the first time.</li>
+        <li>For best accuracy, consider integrating a cloud translation API (Azure, Google, DeepL).</li>
+      </ul>
+    </details>
+  </main>
+</body>
+</html>
